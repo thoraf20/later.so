@@ -2,8 +2,8 @@
 
 Let any maker offer "Pay in 4" with one line of code.
 
-Live: https://slice.so  
-Widget: `<script src="https://slice.so/widget.js" data-product-id="prod_123"></script>`
+Live: https://later.so  
+Widget: `<script src="https://later.so/widget.js" data-product-id="prod_123"></script>`
 
 ## Features
 - 4 interest-free payments
@@ -22,8 +22,8 @@ Widget: `<script src="https://slice.so/widget.js" data-product-id="prod_123"></s
 
 ## Quick Start
 ```bash
-git clone https://github.com/yourname/slice-bnpl.git
-cd slice-bnpl
+git clone https://github.com/thoraf20/later-bnpl.git
+cd later-bnpl
 cp .env.example .env
 # fill keys
 npx prisma db push

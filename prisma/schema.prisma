@@ -1,0 +1,75 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Merchant {
+  id           String    @id @default(uuid())
+  clerkOrgId   String    @unique
+  name         String
+  logo         String?
+  primaryColor String    @default("#000000")
+  products     Product[]
+  orders       Order[]
+  createdAt    DateTime  @default(now())
+}
+
+model Product {
+  id           String   @id @default(uuid())
+  merchantId   String
+  name         String
+  priceCents   Int
+  installments Int      @default(4)
+  active       Boolean  @default(true)
+  orders       Order[]
+  merchant     Merchant @relation(fields: [merchantId], references: [id])
+}
+
+model Customer {
+  id       String  @id @default(uuid())
+  email    String  @unique
+  phone    String?
+  orders   Order[]
+}
+
+model Order {
+  id            String        @id @default(uuid())
+  productId     String
+  customerId    String
+  merchantId    String
+  totalCents    Int
+  status        OrderStatus   @default(PENDING)
+  installments  Installment[]
+  createdAt     DateTime      @default(now())
+  product       Product       @relation(fields: [productId], references: [id])
+  customer      Customer      @relation(fields: [customerId], references: [id])
+  merchant      Merchant      @relation(fields: [merchantId], references: [id])
+}
+
+model Installment {
+  id            String    @id @default(uuid())
+  orderId       String
+  amountCents   Int
+  dueDate       DateTime
+  status        String    @default("pending")
+  stripeChargeId String?
+  order         Order     @relation(fields: [orderId], references: [id])
+}
+
+enum OrderStatus {
+  PENDING
+  FIRST_PAID
+  COMPLETED
+  CANCELLED
+  DEFAULTED
+}
